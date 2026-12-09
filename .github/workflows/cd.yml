@@ -44,7 +44,7 @@ jobs:
           python-version: "3.15"
  
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: py -m pip install -r requirements.txt
  
       - name: Resolve current Dev package
         id: resolve
@@ -218,7 +218,7 @@ jobs:
           PROCESS_NAME: ${{ inputs.process_name }}
           ENVIRONMENT: prod
           EXT_MODE: plan
-        run: python scripts/apply_extensions.py
+        run: py scripts/apply_extensions.py
  
   deploy-production:
     needs: [prepare, extension-plan-pd]
@@ -239,7 +239,7 @@ jobs:
           python-version: "3.15"
  
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: py -m pip install -r requirements.txt
  
       - name: Create production deployment record
         id: create_deployment
@@ -360,7 +360,7 @@ jobs:
           PROCESS_NAME: ${{ inputs.process_name }}
           ENVIRONMENT: prod
           EXT_MODE: ${{ inputs.extensions_mode == 'apply' && 'apply' || 'dry-run' }}
-        run: python scripts/apply_extensions.py
+        run: py scripts/apply_extensions.py
  
   # Safety net: closes any tracking issue still open once the run is over.
   close-issues:
